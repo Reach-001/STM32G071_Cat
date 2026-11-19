@@ -1,0 +1,9 @@
+/build/
+/cmake-build-*/
+/.idea/
+/Core/Inc/Backup/
+/Core/Src/Backup/
+*.elf
+*.hex
+*.bin
+*.map
