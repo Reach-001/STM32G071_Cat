@@ -27,6 +27,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "board_test.h"
 
 /* USER CODE END Includes */
 
@@ -103,6 +104,7 @@ int main(void)
   MX_USART3_UART_Init();
   MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
+  BoardTest_Init();
 
   /* USER CODE END 2 */
 
@@ -111,19 +113,8 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    //LED交替闪烁LED1-->PA0 LED2-->PA1
-    // LED1亮，LED2灭
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_RESET);
-    HAL_Delay(200);
-
-    // LED1灭，LED2亮
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);
-    HAL_Delay(500);
-
-
     /* USER CODE BEGIN 3 */
+    BoardTest_Poll();
   }
   /* USER CODE END 3 */
 }
